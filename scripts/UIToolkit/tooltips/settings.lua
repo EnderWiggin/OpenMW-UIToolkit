@@ -118,5 +118,12 @@ I.Settings.registerGroup {
             description = 'SettingShowMeleeInfoDesc',
             default = false,
         },
+        {
+            key = 'b_ChangeRangedDamageLabel',
+            renderer = 'checkbox',
+            name = 'SettingChangeRangedDamageLabelName',
+            description = 'SettingChangeRangedDamageLabelDesc',
+            default = true,
+        },
     },
 }

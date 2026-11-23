@@ -44,6 +44,10 @@ SettingShowMeleeInfoName: Show melee info
 SettingShowMeleeInfoDesc: |-
   Shows melee weapon reach in feet and attack speed as a percentage in the tooltip.
 
+SettingChangeRangedDamageLabelName: Show ranged damage as Damage
+SettingChangeRangedDamageLabelDesc: |-
+  Shows damage label of ranged and thrown weapons as Damage instead of Attack.
+
 EnchantCapacity: Enchant Capacity
 SoulCapacity: Soul Capacity
 SoulValue: Soul Value
