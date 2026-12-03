@@ -532,9 +532,10 @@ Tooltips.doorRecipe = function(tooltip)
     items[#items + 1] = header(record, tooltip.object)
     if tooltip.object and Door.isTeleport(tooltip.object) then
         local destCell = Door.destCell(tooltip.object)
-        if destCell then
+        local cellName = destCell and helpers.cellDisplayName(destCell)
+        if cellName and cellName ~= '' then
             items[#items + 1] = { text = l10n('To'), name = CONTENT.Teleport }
-            items[#items + 1] = { text = destCell.displayName, name = CONTENT.Teleport }
+            items[#items + 1] = { text = cellName, name = CONTENT.Teleport }
         end
     end
     if lockLevel then

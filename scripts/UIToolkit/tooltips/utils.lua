@@ -14,6 +14,8 @@ local isPlayer = context.get() == context.Types.Player
 
 local l10n = core.l10n('UTKTooltips')
 local fEffectCostMult = core.getGMST('fEffectCostMult')
+local sDefaultCellname = core.getGMST('sDefaultCellname')
+local regionRecords = core.regions.records
 local Utils = {}
 
 function Utils.formatActiveEffectName(name, mgef, aef)
@@ -205,6 +207,26 @@ function Utils.isTrapped(object)
         and Lockable.getTrapSpell(object) then
         return true
     end
+end
+
+--- Human-readable cell name, mirroring the engine's World::getCellName
+---@param cell openmw.core.Cell
+---@return string|nil nil only for a nameless interior cell
+function Utils.cellDisplayName(cell)
+    if cell.displayName ~= '' then
+        return cell.displayName
+    end
+    if not cell.isExterior then
+        return nil
+    end
+    if cell.region and cell.region ~= '' then
+        local region = regionRecords[cell.region]
+        if region and region.name ~= '' then
+            return region.name
+        end
+        return cell.region
+    end
+    return sDefaultCellname
 end
 
 function Utils.soulGemValue(soulValue, baseValue, rebalanced)
