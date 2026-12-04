@@ -1,3 +1,6 @@
+Version 1.4.16 (2026-12-04)
+- fixed door tooltip showing empty destination for doors leading to unnamed exterior cells, instead of showing region name
+
 Version 1.4.15 (2026-11-23)
 - tooltips: added setting to show ranged/thrown damage label as `Damage` instead of `Attack` (defaults to true)
 - moved LICENSE and CHANGELOG in archive to `docs/UIToolkit` 
