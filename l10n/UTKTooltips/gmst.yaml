@@ -50,6 +50,7 @@ DifficultyValue:
   pattern: "{gmst:sDifficulty} ({value})"
 DistanceHigh: "sFar"
 DistanceLow: "sNear"
+Duration: "sDuration"
 DurationDescription: "sDurationDes"
 EmptySaveNameError: "sNotifyMessage65"
 EnableController: "sEnableJoystick"

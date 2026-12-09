@@ -670,6 +670,24 @@ function Templates.getBorderSize(style) end
 ---@field padding? number|openmw.util.Vector2 defaults to 0
 ---@field background? UIToolkit.BoxBackground
 
+--- Estimates layout size without creating an element.
+--- Exposed as `UIToolkit.Helpers.LayoutMeasure`.
+---@class UIToolkit.LayoutMeasure
+local LayoutMeasure = {}
+
+---@param text string
+---@param textSize number font height in pixels
+---@return number width
+---@return number height
+---@return boolean approximate
+function LayoutMeasure.measureText(text, textSize) end
+
+---@param layout openmw.ui.Layout|openmw.ui.Element
+---@param opts? {parentSize?: openmw.util.Vector2} root parent size, for root-level relativeSize
+---@return openmw.util.Vector2 size
+---@return boolean approximate
+function LayoutMeasure.measureLayout(layout, opts) end
+
 ---@class UIToolkit.Theme.Colors
 ---@field DEFAULT openmw.util.Color
 ---@field DEFAULT_LIGHT openmw.util.Color
@@ -886,6 +904,7 @@ function Templates.getBorderSize(style) end
 ---@field ChopDamage string
 ---@field Condition string
 ---@field Damage string
+---@field Duration string
 ---@field EmptyLine string
 ---@field EnchantCapacity string
 ---@field EnchantmentType string

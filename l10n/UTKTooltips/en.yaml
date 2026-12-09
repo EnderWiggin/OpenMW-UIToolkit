@@ -44,6 +44,11 @@ SettingShowMeleeInfoName: Show melee info
 SettingShowMeleeInfoDesc: |-
   Shows melee weapon reach in feet and attack speed as a percentage in the tooltip.
 
+SettingShowEffectDurationName: Show effect duration
+SettingShowEffectDurationDesc: |-
+  Shows remaining duration of light sources and active magic effects in the tooltip.
+  Set this to match the same setting from the game launcher.
+
 SettingChangeRangedDamageLabelName: Show ranged damage as Damage
 SettingChangeRangedDamageLabelDesc: |-
   Shows damage label of ranged and thrown weapons as Damage instead of Attack.

@@ -47,6 +47,7 @@ local CONTENT =
     ChopDamage = 'ChopDamage',
     Condition = 'Condition',
     Damage = 'Damage',
+    Duration = 'Duration',
     EmptyLine = 'EmptyLine',
     EnchantCapacity = 'EnchantCapacity',
     EnchantmentType = 'EnchantmentType',
@@ -632,6 +633,23 @@ Tooltips.lightRecipe = function(tooltip)
     if record.name == '' then return end
     local items = {}
     items[#items + 1] = header(record, tooltip.object)
+    if cfg.main.b_ShowEffectDuration then
+        -- For lights itemData().condition is the remaining usage time, -1 for infinite
+        -- (Light::getRemainingUsageTime, same value the engine tooltip prints)
+        local remaining
+        if tooltip.object and Item.objectIsInstance(tooltip.object) then
+            remaining = Item.itemData(tooltip.object).condition
+        elseif record.duration ~= -1 then
+            remaining = record.duration
+        end
+        if remaining and remaining ~= -1 then
+            items[#items + 1] = {
+                text = l10n('Duration'),
+                value = helpers.formatRemainingDuration(remaining),
+                name = CONTENT.Duration,
+            }
+        end
+    end
     Tooltips.standardValues(items, record)
     return {
         name = 'Light',
@@ -872,15 +890,24 @@ Tooltips.activeEffectRecipe = function(tooltip)
         for _, activeEffect in pairs(activeSpell.effects) do
             if activeEffect.id == mgef.id then
                 local magnitude = math.floor(activeEffect.magnitudeThisFrame)
+                local value = helpers.formatMagnitude(mgef, magnitude)
+                -- durationLeft is nil for permanent effects; the engine also skips mTimeLeft <= -1
+                if cfg.main.b_ShowEffectDuration and activeEffect.durationLeft
+                    and activeEffect.durationLeft > -1 then
+                    local duration = l10n('Duration') .. ': ' .. helpers.formatRemainingDuration(activeEffect.durationLeft)
+                    if value ~= '' then
+                        value = value .. ' ' .. duration
+                    else
+                        value = duration
+                    end
+                end
                 items[#items + 1] = {
                     text = helpers.formatActiveEffectName(activeSpell.name, mgef, activeEffect),
-                    value = helpers.formatMagnitude(mgef, magnitude)
+                    value = value
                 }
             end
         end
     end
-
-    -- TODO: Duration setting
 
     return {
         type = Tooltips.TYPE.ActiveSpellEffect,

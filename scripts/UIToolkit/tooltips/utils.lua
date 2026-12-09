@@ -13,6 +13,9 @@ local context = require 'scripts.UIToolkit.scriptContext'
 local isPlayer = context.get() == context.Types.Player
 
 local l10n = core.l10n('UTKTooltips')
+-- Unit strings for remaining durations are read from the engine's own l10n context,
+-- the same DurationYear/.../DurationSecond keys MWGui::ToolTips::getDurationString formats
+local l10nInterface = core.l10n('Interface')
 local fEffectCostMult = core.getGMST('fEffectCostMult')
 local sDefaultCellname = core.getGMST('sDefaultCellname')
 local regionRecords = core.regions.records
@@ -156,6 +159,57 @@ function Utils.formatDuration(duration)
     else
         return str .. l10n('seconds')
     end
+end
+
+--- Formats remaining duration the way the engine's tooltips do (MWGui::ToolTips::getDurationString):
+--- at most two largest units, 30-day month and 365-day year, sub-second values render as 0 s.
+--- The engine's unit strings already end in a space, so parts are concatenated without separators.
+---@param duration number remaining seconds
+---@return string
+function Utils.formatRemainingDuration(duration)
+    if duration < 1 then
+        return l10nInterface('DurationSecond', { seconds = 0 })
+    end
+    local secondsPerMinute = 60
+    local secondsPerHour = secondsPerMinute * 60
+    local secondsPerDay = secondsPerHour * 24
+    local secondsPerMonth = secondsPerDay * 30
+    local secondsPerYear = secondsPerDay * 365
+    local full = math.floor(duration)
+    local years = math.floor(full / secondsPerYear)
+    local months = math.floor(full % secondsPerYear / secondsPerMonth)
+    local days = math.floor(full % secondsPerYear % secondsPerMonth / secondsPerDay)
+    local hours = math.floor(full % secondsPerDay / secondsPerHour)
+    local minutes = math.floor(full % secondsPerHour / secondsPerMinute)
+    local seconds = full % secondsPerMinute
+    local text = ''
+    local units = 0
+    if years > 0 then
+        units = units + 1
+        text = text .. l10nInterface('DurationYear', { years = years })
+    end
+    if months > 0 then
+        units = units + 1
+        text = text .. l10nInterface('DurationMonth', { months = months })
+    end
+    if units < 2 and days > 0 then
+        units = units + 1
+        text = text .. l10nInterface('DurationDay', { days = days })
+    end
+    if units < 2 and hours > 0 then
+        units = units + 1
+        text = text .. l10nInterface('DurationHour', { hours = hours })
+    end
+    if units >= 2 then
+        return text
+    end
+    if minutes > 0 then
+        text = text .. l10nInterface('DurationMinute', { minutes = minutes })
+    end
+    if seconds > 0 then
+        text = text .. l10nInterface('DurationSecond', { seconds = seconds })
+    end
+    return text
 end
 
 function Utils.rangeString(range)

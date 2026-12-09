@@ -125,5 +125,12 @@ I.Settings.registerGroup {
             description = 'SettingChangeRangedDamageLabelDesc',
             default = true,
         },
+        {
+            key = 'b_ShowEffectDuration',
+            renderer = 'checkbox',
+            name = 'SettingShowEffectDurationName',
+            description = 'SettingShowEffectDurationDesc',
+            default = true,
+        },
     },
 }
