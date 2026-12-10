@@ -287,6 +287,9 @@ if not context.isRuntime() then return H end
 local core = require('openmw.core')
 local I = require('openmw.interfaces')
 
+--- Estimates layout size; see UIToolkit.LayoutMeasure.
+H.LayoutMeasure = require 'scripts.UIToolkit.layout_measure'
+
 ---@param gmst string
 ---@return string
 local function hexFromGMST(gmst)
