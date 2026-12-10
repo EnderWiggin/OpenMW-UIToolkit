@@ -1,3 +1,8 @@
+Version 1.4.17 (2026-12-04)
+- tooltips: added option (on by default) to show duration of light sources and active effects
+- tooltips: flip tooltip anchor based on measured size, not fixed mouse position 
+- API: added `I.UIToolkit.Helpers.LayoutMeasure` - has methods to measure size of a layout or text
+
 Version 1.4.16 (2026-12-04)
 - fixed door tooltip showing empty destination for doors leading to unnamed exterior cells, instead of showing region name
 
