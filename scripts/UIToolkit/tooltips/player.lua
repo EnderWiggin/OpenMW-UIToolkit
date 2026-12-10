@@ -8,7 +8,9 @@ local types = require('openmw.types')
 local core = require('openmw.core')
 local self = require('openmw.self')
 local helpers = require('scripts.UIToolkit.tooltips.utils')
+local toolkitHelpers = require('scripts.UIToolkit.helpers')
 local Tooltips = require('scripts.UIToolkit.tooltips.tooltips')
+local LayoutMeasure = toolkitHelpers.LayoutMeasure
 local D = require('scripts.UIToolkit.config.defaults')
 
 local tooltipElement = ui.create {
@@ -20,6 +22,8 @@ local tooltipElement = ui.create {
 local currentTooltip
 ---@type openmw.ui.Element?
 local currentTipElement
+---@type openmw.util.Vector2?
+local currentTipSize
 
 ---@type UTKTooltips.ExtraParams?
 local extraParams
@@ -232,7 +236,14 @@ local function updatePosition()
         -- the cursor if we are too far down the screen.
         -- This flip should depend on the tooltip size, but we don't have access to that information
         -- so we flip it about 3/4 of the way down the screen instead.
-        if (mousePos.y / screenSize.y) > 0.75 then
+
+        local flip
+        if currentTipSize then
+            flip = (mousePos.y + currentTipSize.y) > (screenSize.y - offsetY - 5)
+        else
+            flip = (mousePos.y / screenSize.y) > 0.75
+        end
+        if flip then
             offsetY = -offsetY
             anchorY = 1
         end
@@ -273,6 +284,7 @@ local function clear()
     if currentTipElement then
         I.UIToolkit.queueDestroy(currentTipElement, true)
         currentTipElement = nil
+        currentTipSize = nil
     end
 end
 
@@ -300,6 +312,7 @@ local function update()
         if not tooltipElement.layout.content and currentTipElement then
             tooltipElement.layout.content = ui.content { currentTipElement }
         end
+        currentTipSize = (LayoutMeasure.measureLayout(tooltipElement))
         updatePosition()
         tooltipElement:update()
     elseif tooltipElement.layout.props.visible then
